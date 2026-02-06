@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello World - 炫酷动画</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+        }
+
+        #app {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(45deg, #0f0c29, #302b63, #24243e);
+            position: relative;
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .hello-container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .hello-text {
+            font-size: 8rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #f7b731, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient 3s ease infinite, glow 2s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+            letter-spacing: 0.1em;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                filter: drop-shadow(0 0 20px rgba(255, 107, 107, 0.8))
+                        drop-shadow(0 0 40px rgba(78, 205, 196, 0.6));
+            }
+            50% {
+                filter: drop-shadow(0 0 30px rgba(78, 205, 196, 0.8))
+                        drop-shadow(0 0 60px rgba(255, 107, 107, 0.6));
+            }
+        }
+
+        .letter {
+            display: inline-block;
+            animation: bounce 1s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.1); }
+        }
+
+        .subtitle {
+            font-size: 2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-top: 2rem;
+            animation: fadeIn 2s ease-in-out;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            animation: expand 4s ease-out infinite;
+        }
+
+        @keyframes expand {
+            0% {
+                width: 0;
+                height: 0;
+                opacity: 1;
+            }
+            100% {
+                width: 800px;
+                height: 800px;
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hello-text {
+                font-size: 4rem;
+            }
+            .subtitle {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="particles">
+            <div v-for="n in 50" :key="n" class="particle" 
+                 :style="particleStyle(n)"></div>
+        </div>
+        
+        <div v-for="n in 3" :key="'circle-' + n" class="circle"
+             :style="circleStyle(n)"></div>
+        
+        <div class="hello-container">
+            <h1 class="hello-text">
+                <span v-for="(letter, index) in letters" 
+                      :key="index" 
+                      class="letter"
+                      :style="letterStyle(index)">
+                    {{ letter }}
+                </span>
+            </h1>
+            <p class="subtitle" v-if="showSubtitle">
+                {{ subtitle }}
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const { createApp } = Vue;
+
+        createApp({
+            data() {
+                return {
+                    text: 'HELLO WORLD',
+                    subtitle: '欢迎来到炫酷的世界',
+                    showSubtitle: false
+                }
+            },
+            computed: {
+                letters() {
+                    return this.text.split('');
+                }
+            },
+            methods: {
+                particleStyle(n) {
+                    return {
+                        left: Math.random() * 100 + '%',
+                        animationDuration: (Math.random() * 10 + 5) + 's',
+                        animationDelay: Math.random() * 5 + 's',
+                        width: (Math.random() * 3 + 1) + 'px',
+                        height: (Math.random() * 3 + 1) + 'px'
+                    };
+                },
+                letterStyle(index) {
+                    return {
+                        animationDelay: (index * 0.1) + 's'
+                    };
+                },
+                circleStyle(n) {
+                    return {
+                        animationDelay: (n * 1.3) + 's',
+                        left: '50%',
+                        top: '50%',
+                        transform: 'translate(-50%, -50%)'
+                    };
+                }
+            },
+            mounted() {
+                setTimeout(() => {
+                    this.showSubtitle = true;
+                }, 1000);
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>
